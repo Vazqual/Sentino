@@ -7,3 +7,12 @@ body {
   margin: 0;
   padding: 2rem;
 }
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.container div {
+  display: grid;
+}
