@@ -8,9 +8,9 @@ describe('notes', () => {
     })
 
     it('reduces MIDI numbers to pitch classes', () => {
-        expect(pitchClass(60)).toBe(0)   // middle C
-        expect(pitchClass(64)).toBe(4)   // E
-        expect(pitchClass(40)).toBe(4)   // low E string, also E
+        expect(pitchClass(60)).toBe(0) // middle C
+        expect(pitchClass(64)).toBe(4) // E
+        expect(pitchClass(40)).toBe(4) // low E string, also E
     })
 
     it('names pitch classes', () => {
