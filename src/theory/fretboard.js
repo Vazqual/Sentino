@@ -20,7 +20,7 @@ export function soundingNotes(state) {
                 fret: fret,
                 midi: midi,
                 pitchClass: pitchClass(midi),
-                name: name
+                name: name,
             }
             response.push(note)
         }
@@ -33,11 +33,10 @@ export function bassNote(state) {
     let notesList = soundingNotes(state)
     if (notesList.length === 0) return null
 
-    let bs =  notesList[0]
+    let bs = notesList[0]
 
     for (let i = 1; i < notesList.length; i++) {
-        if (bs.midi > notesList[i].midi)
-            bs = notesList[i]
+        if (bs.midi > notesList[i].midi) bs = notesList[i]
     }
 
     return bs
