@@ -1,5 +1,24 @@
-export const NOTE_NAMES = [/* the 12 names, C first, sharps only: 'C', 'C#', ... */];
+export const NOTE_NAMES = [
+    'C',
+    'C#',
+    'D',
+    'D#',
+    'E',
+    'F',
+    'F#',
+    'G',
+    'G#',
+    'A',
+    'A#',
+    'B',
+]
 
-export function pitchClass(midi) { /* 60 → 0, 64 → 4, 40 → 4 */ }
+export function pitchClass(midi) {
+    /* 60 → 0, 64 → 4, 40 → 4 */
+    return midi % 12
+}
 
-export function noteName(pc) { /* 0 → 'C', 4 → 'E', 10 → 'A#' */ }
+export function noteName(pc) {
+    /* 0 → 'C', 4 → 'E', 10 → 'A#' */
+    return NOTE_NAMES[pc]
+}
