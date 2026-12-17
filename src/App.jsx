@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Fretboard from './components/Fretboard.jsx'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
@@ -29,6 +30,7 @@ function App() {
             <h2>Learn Guitar with Me</h2>
             <h3>Strings: </h3>
 
+            <Fretboard frets={frets} onChange={setFrets} />
             <div className={'container'}>
                 <label htmlFor="Mizona">Mizona (E):</label>
                 <input
@@ -36,6 +38,7 @@ function App() {
                     id="Mizona"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[0] ?? ''}
                     onChange={(e) => updateFret(0, e.target.value)}
                 />
@@ -46,6 +49,7 @@ function App() {
                     id="La"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[1] ?? ''}
                     onChange={(e) => updateFret(1, e.target.value)}
                 />
@@ -56,6 +60,7 @@ function App() {
                     id="Re"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[2] ?? ''}
                     onChange={(e) => updateFret(2, e.target.value)}
                 />
@@ -66,6 +71,7 @@ function App() {
                     id="Sol"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[3] ?? ''}
                     onChange={(e) => updateFret(3, e.target.value)}
                 />
@@ -76,6 +82,7 @@ function App() {
                     id="Si"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[4] ?? ''}
                     onChange={(e) => updateFret(4, e.target.value)}
                 />
@@ -86,6 +93,7 @@ function App() {
                     id="Mizinha"
                     type="number"
                     min="0"
+                    max="15"
                     value={frets[5] ?? ''}
                     onChange={(e) => updateFret(5, e.target.value)}
                 />
