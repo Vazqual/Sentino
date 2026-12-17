@@ -5,29 +5,35 @@ const LEFT = 40 // espaço à esquerda da pestana, para os "x" e "o"
 const TOP = 30
 
 const STRING_SPACING = 30
-const BAR_WIDTH = 10
+const NUT_WIDTH = 10
 const FRET_SPACING = 90
 const FRET_LENGTH = NUM_FRETS * FRET_SPACING
 const FRET_HEIGHT = NUM_STRING * STRING_SPACING
 
-const WIDTH = LEFT + BAR_WIDTH + FRET_LENGTH
+const WIDTH = LEFT + NUT_WIDTH + FRET_LENGTH
 const HEIGHT = TOP + NUM_STRING * STRING_SPACING
 
 function stringY(stringIndex) {
     return TOP + ((2 * (5 - stringIndex) + 1) * STRING_SPACING) / 2
 }
 function fretX(fret) {
-    return LEFT + BAR_WIDTH + fret * FRET_SPACING
+    return LEFT + NUT_WIDTH + fret * FRET_SPACING
 }
 
 function circleX(k) {
-    return LEFT + BAR_WIDTH + k * FRET_SPACING - FRET_SPACING / 2
+    return LEFT + NUT_WIDTH + k * FRET_SPACING - FRET_SPACING / 2
 }
 
 export default function Fretboard({ frets, onChange }) {
     function handleFretClick(stringIndex, fret) {
         const copy = [...frets]
         copy[stringIndex] = frets[stringIndex] === fret ? 0 : fret
+        onChange(copy)
+    }
+
+    function handleNutClick(stringIndex) {
+        const copy = [...frets]
+        copy[stringIndex] = frets[stringIndex] === null ? 0 : null
         onChange(copy)
     }
 
@@ -41,11 +47,11 @@ export default function Fretboard({ frets, onChange }) {
                 height={FRET_HEIGHT}
                 fill="#B19F85"
             />
-            {/*bar*/}
+            {/*nut*/}
             <rect
                 x={LEFT}
                 y={TOP}
-                width={BAR_WIDTH}
+                width={NUT_WIDTH}
                 height={FRET_HEIGHT}
                 stroke="grey"
                 fill="#F6F6F6"
@@ -146,6 +152,19 @@ export default function Fretboard({ frets, onChange }) {
                     />
                 )),
             )}
+
+            {Array.from({ length: NUM_STRING }, (_, i) => i).map((i) =>
+                <rect
+                    key={`nut-${i}`}
+                    x={0}
+                    y={stringY(i) - STRING_SPACING / 2}
+                    width={LEFT}
+                    height={STRING_SPACING}
+                    fill="transparent"
+                    onClick={() => handleNutClick(i)}
+                />
+            )}
+
         </svg>
     )
 }
