@@ -107,6 +107,7 @@ function App() {
             </button>
 
             <p>String notes: {stringNames.join(' ')}</p>
+            <pre>{JSON.stringify(frets)}</pre>
         </main>
     )
 
