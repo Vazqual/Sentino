@@ -31,6 +31,12 @@ function circleX(k) {
 
 
 export default function Fretboard({ frets, onChange }) {
+    function handleFretClick(stringIndex, fret) {
+        const copy = [...frets]
+        copy[stringIndex] = frets[stringIndex] === fret ? 0 : fret
+        onChange(copy)
+    }
+
     return <svg width={WIDTH} height={HEIGHT}>
         <rect x={LEFT} y={TOP} width={WIDTH-LEFT} height={FRET_HEIGHT} fill="#B19F85"/> {/*fretboard*/}
         <rect x={LEFT} y={TOP} width={BAR_WIDTH} height={FRET_HEIGHT} stroke="grey" fill="#F6F6F6"/> {/*bar*/}
@@ -57,5 +63,18 @@ export default function Fretboard({ frets, onChange }) {
 
         })}
 
+        {Array.from({ length: NUM_FRETS }, (_, f) => f + 1 ).map((f) => (
+            Array.from({ length: NUM_STRING }, (_, i) => i).map((i) => (
+                <rect
+                    key={`${i}-${f}`}
+                    x={fretX(f - 1)}
+                    y={stringY(i) - STRING_SPACING / 2}
+                    width={FRET_SPACING}
+                    height={STRING_SPACING}
+                    fill="transparent"
+                    onClick={() => handleFretClick(i, f)}
+                />
+            ))
+        ))}
     </svg>
 }
