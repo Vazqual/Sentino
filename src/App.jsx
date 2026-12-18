@@ -1,28 +1,12 @@
+import { STANDARD, soundingNotes, bassNote } from './theory/fretboard.js'
 import { useState } from 'react'
 import Fretboard from './components/Fretboard.jsx'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
-
-    const OFFSETS = [4, 9, 14, 19, 23, 28]
-    const NOTES = [
-        'C',
-        'C#/Db',
-        'D',
-        'D#/Eb',
-        'E',
-        'F',
-        'F#/Gb',
-        'G',
-        'G#/Ab',
-        'A',
-        'A#/Bb',
-        'B',
-    ]
-
-    const stringNames = frets.map((fret, i) =>
-        fret === null ? 'X' : NOTES[(fret + OFFSETS[i]) % 12],
-    )
+    const state = { tuning: STANDARD, frets: frets }
+    const notes = soundingNotes(state)
+    const bass = bassNote(state)
 
     return (
         <main>
@@ -106,8 +90,8 @@ function App() {
                 Clear
             </button>
 
-            <p>String notes: {stringNames.join(' ')}</p>
-            <pre>{JSON.stringify(frets)}</pre>
+            <p>String notes: {notes.map((s) => s.name).join(' ')}</p>
+            <pre>{JSON.stringify(bass)}</pre>
         </main>
     )
 
