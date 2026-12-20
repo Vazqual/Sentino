@@ -153,7 +153,7 @@ export default function Fretboard({ frets, onChange }) {
                 )),
             )}
 
-            {Array.from({ length: NUM_STRING }, (_, i) => i).map((i) =>
+            {Array.from({ length: NUM_STRING }, (_, i) => i).map((i) => (
                 <rect
                     key={`nut-${i}`}
                     x={0}
@@ -163,8 +163,7 @@ export default function Fretboard({ frets, onChange }) {
                     fill="transparent"
                     onClick={() => handleNutClick(i)}
                 />
-            )}
-
+            ))}
         </svg>
     )
 }

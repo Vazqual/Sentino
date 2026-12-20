@@ -1,14 +1,13 @@
 import { STANDARD, soundingNotes, bassNote } from './theory/fretboard.js'
 import { useState } from 'react'
 import Fretboard from './components/Fretboard.jsx'
-import NotesDisplay from "./components/NotesDisplay.jsx";
+import NotesDisplay from './components/NotesDisplay.jsx'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
     const state = { tuning: STANDARD, frets: frets }
     const notes = soundingNotes(state)
     const bass = bassNote(state)
-
 
     return (
         <main>
