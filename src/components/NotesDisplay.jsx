@@ -6,13 +6,22 @@ export default function NotesDisplay({ notes, bass }) {
             {STRING_NAMES.map((stringName, i) => {
                 const note = notes.find((n) => n.string === i)
 
-                if (!note)
+                if (!note) {
                     return <li key={i}>{stringName}: X</li>
-
-                return <li key={i}>{stringName}: {note.name}</li>
-
+                }
+                if (note.string === bass.string) {
+                    return (
+                        <li key={i}>
+                            {stringName}: <strong>{note.name}</strong>
+                        </li>
+                    )
+                }
+                return (
+                    <li key={i}>
+                        {stringName}: {note.name}
+                    </li>
+                )
             })}
         </ul>
     )
 }
-
