@@ -2,12 +2,15 @@ import { STANDARD, soundingNotes, bassNote } from './theory/fretboard.js'
 import { useState } from 'react'
 import Fretboard from './components/Fretboard.jsx'
 import NotesDisplay from './components/NotesDisplay.jsx'
+import { nameChord } from './theory/analyze.js'
+import ChordDisplay from "./components/ChordDisplay.jsx";
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
     const state = { tuning: STANDARD, frets: frets }
     const notes = soundingNotes(state)
     const bass = bassNote(state)
+    const chordName = nameChord(state)
 
     return (
         <main>
@@ -15,6 +18,7 @@ function App() {
             <h2>Learn Guitar with Me</h2>
             <h3>Strings: </h3>
 
+            <ChordDisplay chordName={chordName}/>
             <Fretboard frets={frets} onChange={setFrets} />
             <div className={'container'}>
                 <label htmlFor="Mizona">Mizona (E):</label>
