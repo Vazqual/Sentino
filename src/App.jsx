@@ -3,7 +3,8 @@ import { useState } from 'react'
 import Fretboard from './components/Fretboard.jsx'
 import NotesDisplay from './components/NotesDisplay.jsx'
 import { nameChord } from './theory/analyze.js'
-import ChordDisplay from "./components/ChordDisplay.jsx";
+import ChordDisplay from './components/ChordDisplay.jsx'
+import { playString } from './audio/player.js'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
@@ -18,8 +19,8 @@ function App() {
             <h2>Learn Guitar with Me</h2>
             <h3>Strings: </h3>
 
-            <ChordDisplay chordName={chordName}/>
-            <Fretboard frets={frets} onChange={setFrets} />
+            <ChordDisplay chordName={chordName} />
+            <Fretboard frets={frets} onChange={handleFretsChange} />
             <div className={'container'}>
                 <label htmlFor="Mizona">Mizona (E):</label>
                 <input
@@ -97,14 +98,26 @@ function App() {
 
             <NotesDisplay notes={notes} bass={bass} />
             <pre>{JSON.stringify(bass)}</pre>
+
         </main>
     )
 
     function updateFret(index, raw) {
         const copy = [...frets] // copy the array; never change state directly
         copy[index] = raw === '' ? null : Number(raw)
-        setFrets(copy) // → React runs App again with the new frets
+        handleFretsChange(copy) // → React runs App again with the new frets
     }
+
+    function handleFretsChange(newFrets) {
+        const changed = newFrets.findIndex((fret, i) =>
+            fret !== frets[i]
+        )
+        if (changed !== -1) {
+            playString(state.tuning, changed, newFrets[changed])
+        }
+        setFrets(newFrets)
+    }
+
 }
 
 export default App

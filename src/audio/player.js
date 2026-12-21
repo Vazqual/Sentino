@@ -1,4 +1,5 @@
 import { midiToFrequency } from '../theory/notes.js'
+import {STANDARD} from "../theory/fretboard.js";
 
 let ctx = null
 
@@ -54,4 +55,9 @@ export function mutedThunk(delay = 0) {
     gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05)
 
     source.start(t)
+}
+
+export function playString(tuning, stringIndex, fret) {
+    if (fret === null) mutedThunk()
+    else pluck(tuning[stringIndex] + fret)
 }
