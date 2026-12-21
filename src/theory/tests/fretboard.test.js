@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { STANDARD, soundingNotes, bassNote } from './fretboard.js'
+import { STANDARD, soundingNotes, bassNote } from '../fretboard.js'
 
 const DROP_D = [38, 45, 50, 55, 59, 64] // D2 A2 D3 G3 B3 E4
 

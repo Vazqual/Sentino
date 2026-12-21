@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { interval, intervalName } from './intervals.js'
+import { interval, intervalName } from '../intervals.js'
 
 describe('interval', () => {
     it('should return correct interval between two intervals', () => {

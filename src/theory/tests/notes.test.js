@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { NOTE_NAMES, pitchClass, noteName } from './notes.js'
+import { NOTE_NAMES, pitchClass, noteName } from '../notes.js'
 
 describe('notes', () => {
     it('has 12 note names starting at C', () => {

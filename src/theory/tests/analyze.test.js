@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { STANDARD, soundingNotes } from './fretboard.js'
-import { intervalSet, nameChord } from './analyze.js'
+import { STANDARD, soundingNotes } from '../fretboard.js'
+import { intervalSet, nameChord } from '../analyze.js'
 
 // frets go low E → high E; null = muted (x), 0 = open
 const shape = (frets) => ({ tuning: STANDARD, frets })
