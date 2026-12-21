@@ -22,3 +22,7 @@ export function noteName(pc) {
     /* 0 → 'C', 4 → 'E', 10 → 'A#' */
     return NOTE_NAMES[pc]
 }
+
+export function midiToFrequency(midi) {
+    return 440 * 2 ** ((midi - 69) / 12)
+}
