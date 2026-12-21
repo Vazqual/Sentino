@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { NOTE_NAMES, pitchClass, noteName } from '../notes.js'
+import { NOTE_NAMES, pitchClass, noteName, midiToFrequency } from '../notes.js'
 
 describe('notes', () => {
     it('has 12 note names starting at C', () => {
@@ -64,5 +64,13 @@ describe('notes', () => {
         expect(noteName(pitchClass(61))).toBe('C#')
         expect(noteName(pitchClass(69))).toBe('A')
         expect(noteName(pitchClass(71))).toBe('B')
+    })
+
+    it('names MIDI notes when combined with pitchClass', () => {
+        expect(midiToFrequency(69)).toBe(440)
+        expect(midiToFrequency(81)).toBe(880)
+        expect(midiToFrequency(57)).toBe(220)
+        expect(midiToFrequency(40)).toBeCloseTo(82.41, 2)
+        expect(midiToFrequency(64)).toBeCloseTo(329.63, 2)
     })
 })
