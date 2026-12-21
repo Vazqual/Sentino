@@ -98,7 +98,6 @@ function App() {
 
             <NotesDisplay notes={notes} bass={bass} />
             <pre>{JSON.stringify(bass)}</pre>
-
         </main>
     )
 
@@ -109,15 +108,12 @@ function App() {
     }
 
     function handleFretsChange(newFrets) {
-        const changed = newFrets.findIndex((fret, i) =>
-            fret !== frets[i]
-        )
+        const changed = newFrets.findIndex((fret, i) => fret !== frets[i])
         if (changed !== -1) {
             playString(state.tuning, changed, newFrets[changed])
         }
         setFrets(newFrets)
     }
-
 }
 
 export default App

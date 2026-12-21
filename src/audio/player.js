@@ -1,5 +1,4 @@
 import { midiToFrequency } from '../theory/notes.js'
-import {STANDARD} from "../theory/fretboard.js";
 
 let ctx = null
 

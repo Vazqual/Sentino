@@ -1,4 +1,4 @@
-import {mutedThunk, pluck} from '../audio/player.js'
+import { mutedThunk, pluck } from '../audio/player.js'
 
 const STRING_NAMES = ['Mizona', 'Lá', 'Ré', 'Sol', 'Si', 'Mizinha']
 
@@ -12,9 +12,7 @@ export default function NotesDisplay({ notes, bass }) {
                     return (
                         <li key={i}>
                             {stringName}: X
-                            <button onClick={() => mutedThunk()}>
-                                ▶
-                            </button>
+                            <button onClick={() => mutedThunk()}>▶</button>
                         </li>
                     )
                 }
@@ -22,18 +20,14 @@ export default function NotesDisplay({ notes, bass }) {
                     return (
                         <li key={i}>
                             {stringName}: <strong>{note.name}</strong>
-                            <button onClick={() => pluck(note.midi)}>
-                                ▶
-                            </button>
+                            <button onClick={() => pluck(note.midi)}>▶</button>
                         </li>
                     )
                 }
                 return (
                     <li key={i}>
                         {stringName}: {note.name}
-                        <button onClick={() => pluck(note.midi)}>
-                            ▶
-                        </button>
+                        <button onClick={() => pluck(note.midi)}>▶</button>
                     </li>
                 )
             })}
