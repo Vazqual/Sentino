@@ -60,3 +60,14 @@ export function playString(tuning, stringIndex, fret) {
     if (fret === null) mutedThunk()
     else pluck(tuning[stringIndex] + fret)
 }
+export function strum(notes, direction, speed = 20) {
+    let playedNotes = []
+
+    if (direction === 'down') {
+        playedNotes = notes
+    } else if (direction === 'up') {
+        playedNotes = [...notes].reverse()
+    }
+
+    playedNotes.forEach((note, i) => pluck(note.midi, i / speed))
+}

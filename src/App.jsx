@@ -1,10 +1,10 @@
 import { STANDARD, soundingNotes, bassNote } from './theory/fretboard.js'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Fretboard from './components/Fretboard.jsx'
 import NotesDisplay from './components/NotesDisplay.jsx'
 import { nameChord } from './theory/analyze.js'
 import ChordDisplay from './components/ChordDisplay.jsx'
-import { playString } from './audio/player.js'
+import { playString, strum } from './audio/player.js'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
@@ -12,6 +12,18 @@ function App() {
     const notes = soundingNotes(state)
     const bass = bassNote(state)
     const chordName = nameChord(state)
+
+    useEffect(() => {
+        function handleKeyDown(e) {
+            if(e.target.tagName === 'INPUT' ||  e.repeat) return
+
+            const key = e.key.toLowerCase()
+            if (key === 's') strum(notes, 'down')
+            if (key === 'w') strum(notes, 'up')
+        }
+        window.addEventListener('keydown', handleKeyDown)
+        return () => window.removeEventListener('keydown', handleKeyDown)
+    }, [notes])
 
     return (
         <main>
@@ -21,6 +33,8 @@ function App() {
 
             <ChordDisplay chordName={chordName} />
             <Fretboard frets={frets} onChange={handleFretsChange} />
+            <button onClick={() => strum(notes, 'down', 20)}>↓</button>
+            <button onClick={() => strum(notes, 'up', 20)}>↑</button>
             <div className={'container'}>
                 <label htmlFor="Mizona">Mizona (E):</label>
                 <input
@@ -97,6 +111,7 @@ function App() {
             </button>
 
             <NotesDisplay notes={notes} bass={bass} />
+
             <pre>{JSON.stringify(bass)}</pre>
         </main>
     )
@@ -114,6 +129,12 @@ function App() {
         }
         setFrets(newFrets)
     }
+
+    function handleKeyDown(e) {
+        e.key
+    }
+
+
 }
 
 export default App
