@@ -5,9 +5,21 @@ import NotesDisplay from './components/NotesDisplay.jsx'
 import { nameChord } from './theory/analyze.js'
 import ChordDisplay from './components/ChordDisplay.jsx'
 import { playString, strum } from './audio/player.js'
+import { nextFreeSlot, saveSlot } from './state/slots.js'
 
 function App() {
     const [frets, setFrets] = useState([null, null, null, null, null, null])
+    const [slots, setSlots] = useState([
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+    ])
     const state = { tuning: STANDARD, frets: frets }
     const notes = soundingNotes(state)
     const bass = bassNote(state)
@@ -15,26 +27,43 @@ function App() {
 
     useEffect(() => {
         function handleKeyDown(e) {
-            if(e.target.tagName === 'INPUT' ||  e.repeat) return
+            if (e.target.tagName === 'INPUT' || e.repeat) return
 
-            const key = e.key.toLowerCase()
-            if (key === 's') strum(notes, 'down')
-            if (key === 'w') strum(notes, 'up')
+            const code = e.code
+            if (code.startsWith('Digit')) {
+                const index = parseInt(code.at(-1)) - 1
+                if (index < slots.length && index >= 0) {
+                    if (e.shiftKey)
+                        setSlots(
+                            saveSlot(slots, index, {
+                                tuning: STANDARD,
+                                frets: frets,
+                            }),
+                        )
+                    else if (slots[index]) setFrets(slots[index].frets)
+                }
+            } else if (e.code.startsWith('Key')) {
+                const key = e.key.toLowerCase()
+                if (key === 's') strum(notes, 'down')
+                if (key === 'w') strum(notes, 'up')
+            }
         }
         window.addEventListener('keydown', handleKeyDown)
         return () => window.removeEventListener('keydown', handleKeyDown)
-    }, [notes])
+    }, [slots, frets, notes])
 
     return (
         <main>
             <h1>Hello Sentino</h1>
             <h2>Learn Guitar with Me</h2>
             <h3>Strings: </h3>
-
             <ChordDisplay chordName={chordName} />
             <Fretboard frets={frets} onChange={handleFretsChange} />
             <button onClick={() => strum(notes, 'down', 20)}>↓</button>
             <button onClick={() => strum(notes, 'up', 20)}>↑</button>
+            <button onClick={() => saveSlot(slots, nextFreeSlot(slots), state)}>
+                Save
+            </button>
             <div className={'container'}>
                 <label htmlFor="Mizona">Mizona (E):</label>
                 <input
@@ -102,16 +131,13 @@ function App() {
                     onChange={(e) => updateFret(5, e.target.value)}
                 />
             </div>
-
             <button
                 type="button"
                 onClick={() => setFrets([null, null, null, null, null, null])}
             >
                 Clear
             </button>
-
             <NotesDisplay notes={notes} bass={bass} />
-
             <pre>{JSON.stringify(bass)}</pre>
         </main>
     )
@@ -129,12 +155,6 @@ function App() {
         }
         setFrets(newFrets)
     }
-
-    function handleKeyDown(e) {
-        e.key
-    }
-
-
 }
 
 export default App
